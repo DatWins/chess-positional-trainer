@@ -2,7 +2,7 @@
   "name": "chess-position-trainer",
   "version": "0.1.0",
   "private": true,
-  "homepage": "http://evanhu1.github.io/chess-positional-trainer",
+  "homepage": "https://datwins.github.io/chess-positional-trainer",
   "dependencies": {
     "@chrisoakman/chessboardjs": "^1.0.0",
     "@testing-library/jest-dom": "^4.2.4",

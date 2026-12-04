@@ -18,6 +18,12 @@ h2, p {
   color: #ffffff;
   word-wrap: break-word;
 }
+h2.correct {
+  color: #81c784;
+}
+h2.incorrect {
+  color: #e57373;
+}
 p {
   margin: 0 1rem;
 }
@@ -66,6 +72,73 @@ button:focus{
   border: none!important;
   outline: none!important;
 }
+
+/* Explanation section */
+.explanation {
+  margin: 1rem auto;
+  max-width: 450px;
+  text-align: left;
+  background: rgba(255, 255, 255, 0.08);
+  border-radius: 0.5rem;
+  padding: 0.75rem 1.25rem;
+}
+.explanation h3 {
+  color: #90caf9;
+  font-size: 1rem;
+  margin: 0 0 0.5rem 0;
+}
+.explanation ul {
+  list-style: none;
+  padding: 0;
+  margin: 0;
+}
+.explanation li {
+  color: #e0e0e0;
+  font-size: 0.95rem;
+  padding: 0.25rem 0;
+}
+.explanation li::before {
+  content: "\2022";
+  color: #90caf9;
+  font-weight: bold;
+  display: inline-block;
+  width: 1rem;
+}
+
+/* Action buttons row */
+.action-buttons {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  gap: 1rem;
+  flex-wrap: wrap;
+  margin: 0.5rem 0;
+}
+
+/* Lichess link */
+.lichess-link {
+  display: inline-block;
+  line-height: 2rem;
+  border-radius: 0.25rem;
+  font-size: 1rem;
+  font-weight: 900;
+  color: #ffffff;
+  background-color: #629924;
+  text-decoration: none;
+  padding: 0 1rem;
+  margin: 1rem 0;
+}
+.lichess-link:hover {
+  background-color: #4e7a1d;
+}
+
+/* FEN string smaller */
+.fen {
+  font-size: 0.8rem;
+  color: #aaaaaa;
+  margin-top: 0.5rem;
+}
+
 @keyframes App-logo-spin {
   from {
     transform: rotate(0deg);
@@ -79,6 +152,9 @@ button:focus{
     font-size: 2rem;
   }
   .buttons {
-      flex-direction: column;
+    flex-direction: column;
+  }
+  .explanation {
+    margin: 1rem 0.5rem;
   }
 }
