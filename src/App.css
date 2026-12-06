@@ -132,6 +132,15 @@ button:focus{
   background-color: #4e7a1d;
 }
 
+/* Side to move */
+.side-to-move {
+  font-size: 1.1rem;
+  font-weight: 700;
+  color: #ffd54f;
+  margin: 0.5rem 0 0.25rem 0;
+  letter-spacing: 0.05em;
+}
+
 /* FEN string smaller */
 .fen {
   font-size: 0.8rem;

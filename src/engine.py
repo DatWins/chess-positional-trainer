@@ -73,7 +73,7 @@ def material_balance(board):
 
 
 def material_explanation(board):
-    """Describe material imbalances."""
+    """Describe material imbalances using net balance."""
     explanations = []
     balance = material_balance(board)
 
@@ -81,8 +81,19 @@ def material_explanation(board):
         side = "White" if balance > 0 else "Black"
         diff = abs(balance)
 
-        # Figure out what's different
-        for piece_type in [chess.QUEEN, chess.ROOK, chess.BISHOP, chess.KNIGHT, chess.PAWN]:
+        # Describe the net advantage in simple terms
+        if diff >= 9:
+            explanations.append(f"{side} is up a queen's worth of material (+{diff})")
+        elif diff >= 5:
+            explanations.append(f"{side} is up a rook's worth of material (+{diff})")
+        elif diff >= 3:
+            explanations.append(f"{side} is up a minor piece worth of material (+{diff})")
+        else:
+            explanations.append(f"{side} is up {diff} pawn(s) in material")
+
+        # Note imbalances (e.g. bishop vs knight trade) only when material is unequal
+        piece_diffs = []
+        for piece_type in [chess.QUEEN, chess.ROOK, chess.BISHOP, chess.KNIGHT]:
             w_count = len(board.pieces(piece_type, chess.WHITE))
             b_count = len(board.pieces(piece_type, chess.BLACK))
             if w_count != b_count:
@@ -90,9 +101,30 @@ def material_explanation(board):
                 ahead_side = "White" if w_count > b_count else "Black"
                 count_diff = abs(w_count - b_count)
                 if count_diff == 1:
-                    explanations.append(f"{ahead_side} is up a {name}")
+                    piece_diffs.append(f"{ahead_side} has an extra {name}")
                 else:
-                    explanations.append(f"{ahead_side} is up {count_diff} {name}s")
+                    piece_diffs.append(f"{ahead_side} has {count_diff} extra {name}s")
+
+        # Only show piece breakdown if there's a real imbalance beyond pawns
+        if len(piece_diffs) > 0:
+            explanations.extend(piece_diffs[:2])
+
+    elif abs(balance) == 0:
+        # Check for imbalances that cancel out (e.g. bishop vs knight)
+        imbalances = []
+        for piece_type in [chess.QUEEN, chess.ROOK, chess.BISHOP, chess.KNIGHT]:
+            w_count = len(board.pieces(piece_type, chess.WHITE))
+            b_count = len(board.pieces(piece_type, chess.BLACK))
+            if w_count != b_count:
+                name = PIECE_NAMES[piece_type]
+                ahead_side = "White" if w_count > b_count else "Black"
+                count_diff = abs(w_count - b_count)
+                if count_diff == 1:
+                    imbalances.append(f"{ahead_side} has an extra {name}")
+                else:
+                    imbalances.append(f"{ahead_side} has {count_diff} extra {name}s")
+        if len(imbalances) >= 2:
+            explanations.append("Material is equal but imbalanced: " + ", ".join(imbalances[:2]))
 
     return explanations
 

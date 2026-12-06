@@ -101,6 +101,10 @@ class App extends React.Component {
           />
         </div>
 
+        <p className="side-to-move">
+          {this.state.fen && (this.state.fen.split(" ")[1] === "w" ? "White" : "Black") + " to move"}
+        </p>
+
         {this.state.picked ? null : (
           <>
             <h2>Evaluate the position:</h2>
