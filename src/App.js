@@ -101,11 +101,11 @@ class App extends React.Component {
           />
         </div>
 
-        {this.state.fen && (
-          <h2 className="side-to-move" style={{color: '#ffd54f', fontSize: '1.3rem', margin: '0.5rem 0'}}>
-            &#9823; {this.state.fen.split(" ")[1] === "w" ? "White" : "Black"} to move
-          </h2>
-        )}
+        <div style={{color: '#ffd54f', fontSize: '1.3rem', fontWeight: 'bold', margin: '0.5rem 0'}}>
+          {this.state.fen.length > 0
+            ? (this.state.fen.split(" ")[1] === "w" ? "White to move" : "Black to move")
+            : "Loading..."}
+        </div>
 
         {this.state.picked ? null : (
           <>
