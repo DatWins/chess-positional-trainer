@@ -90,21 +90,20 @@ class App extends React.Component {
       <>
         <h1>CHESS POSITIONAL TRAINER</h1>
         <h2>{"#" + this.state.game}</h2>
+        <div style={{color: '#ffd54f', fontSize: '1.3rem', fontWeight: 'bold', margin: '0.25rem 0'}}>
+          {this.state.fen.length > 0
+            ? (this.state.fen.split(" ")[1] === "w" ? "White to move" : "Black to move")
+            : ""}
+        </div>
         <div className="board">
           <Chessboard
-            calcWidth={({ screenWidth }) => Math.min(0.6 * screenWidth, 450)}
+            calcWidth={({ screenWidth }) => Math.min(0.5 * screenWidth, 360)}
             position={this.state.fen}
             draggable={false}
             orientation={
               this.state.fen.split(" ")[1] === "w" ? "white" : "black"
             }
           />
-        </div>
-
-        <div style={{color: '#ffd54f', fontSize: '1.3rem', fontWeight: 'bold', margin: '0.5rem 0'}}>
-          {this.state.fen.length > 0
-            ? (this.state.fen.split(" ")[1] === "w" ? "White to move" : "Black to move")
-            : "Loading..."}
         </div>
 
         {this.state.picked ? null : (
