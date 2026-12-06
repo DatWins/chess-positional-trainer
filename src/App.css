@@ -105,6 +105,39 @@ button:focus{
   width: 1rem;
 }
 
+/* Suggested plan section */
+.plans {
+  margin: 0.75rem auto;
+  max-width: 450px;
+  text-align: left;
+  background: rgba(255, 215, 0, 0.08);
+  border-radius: 0.5rem;
+  padding: 0.75rem 1.25rem;
+  border-left: 3px solid #ffd54f;
+}
+.plans h3 {
+  color: #ffd54f;
+  font-size: 1rem;
+  margin: 0 0 0.5rem 0;
+}
+.plans ul {
+  list-style: none;
+  padding: 0;
+  margin: 0;
+}
+.plans li {
+  color: #e0e0e0;
+  font-size: 0.95rem;
+  padding: 0.25rem 0;
+}
+.plans li::before {
+  content: "\27A4";
+  color: #ffd54f;
+  font-weight: bold;
+  display: inline-block;
+  width: 1.2rem;
+}
+
 /* Action buttons row */
 .action-buttons {
   display: flex;
@@ -165,5 +198,8 @@ button:focus{
   }
   .explanation {
     margin: 1rem 0.5rem;
+  }
+  .plans {
+    margin: 0.75rem 0.5rem;
   }
 }

@@ -9,6 +9,7 @@ class App extends React.Component {
       fen: "",
       score: "",
       explanation: [],
+      plans: [],
       hideScore: true,
       picked: false,
       correct: false,
@@ -28,6 +29,7 @@ class App extends React.Component {
           fen: games[random].fen,
           score: games[random].score,
           explanation: games[random].explanation || [],
+          plans: games[random].plans || [],
           game: random,
         });
       })
@@ -64,6 +66,7 @@ class App extends React.Component {
       fen: this.state.games[random].fen,
       score: this.state.games[random].score,
       explanation: this.state.games[random].explanation || [],
+      plans: this.state.games[random].plans || [],
       game: random,
     });
   }
@@ -150,6 +153,17 @@ class App extends React.Component {
                 <ul>
                   {this.state.explanation.map((item, index) => (
                     <li key={index}>{item}</li>
+                  ))}
+                </ul>
+              </div>
+            )}
+
+            {this.state.plans.length > 0 && (
+              <div className="plans">
+                <h3>Suggested plan:</h3>
+                <ul>
+                  {this.state.plans.map((plan, index) => (
+                    <li key={index}>{plan}</li>
                   ))}
                 </ul>
               </div>

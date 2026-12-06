@@ -302,6 +302,71 @@ def center_control_explanation(board):
     return explanations
 
 
+def suggest_plan(board, explanations):
+    """Suggest a concrete plan based on the detected positional factors."""
+    plans = []
+    seen = set()  # avoid duplicate plan themes
+
+    for exp in explanations:
+        exp_lower = exp.lower()
+
+        # Passed pawn plans
+        if "passed pawn" in exp_lower and "passed" not in seen:
+            seen.add("passed")
+            if "white" in exp_lower:
+                plans.append("Push and support the passed pawn toward promotion — use rooks behind it and clear the path.")
+            else:
+                plans.append("Advance the passed pawn — place a rook behind it and use the king to escort it in the endgame.")
+
+        # Bishop pair plans
+        if "bishop pair" in exp_lower and "bishop_pair" not in seen:
+            seen.add("bishop_pair")
+            plans.append("Open the position — trade pawns to create diagonals for the bishops. Avoid blocking the center.")
+
+        # Material advantage plans
+        if ("up a queen" in exp_lower or "up a rook" in exp_lower
+                or "up a minor" in exp_lower or ("up" in exp_lower and "pawn" in exp_lower)):
+            if "material" not in seen:
+                seen.add("material")
+                plans.append("Simplify by trading pieces — head toward an endgame where the extra material wins.")
+
+        # Weak king shelter plans
+        if "weak pawn shelter" in exp_lower and "king_attack" not in seen:
+            seen.add("king_attack")
+            if "white" in exp_lower:
+                plans.append("Attack White's exposed king — open files toward it and bring heavy pieces (queen + rook) into the attack.")
+            else:
+                plans.append("Attack Black's exposed king — open lines toward the kingside and coordinate heavy pieces for an assault.")
+
+        # Open file control plans
+        if "controls the open" in exp_lower and "open_file" not in seen:
+            seen.add("open_file")
+            plans.append("Double rooks on the open file and penetrate to the 7th (or 2nd) rank to attack pawns and restrict the king.")
+
+        # Centralized knight plans
+        if "centralized" in exp_lower and "knight" in exp_lower and "outpost" not in seen:
+            seen.add("outpost")
+            plans.append("Use the strong central knight as a base for attack — it supports operations on both flanks from the center.")
+
+        # Doubled pawns plans
+        if "doubled pawns" in exp_lower and "doubled" not in seen:
+            seen.add("doubled")
+            plans.append("Target the doubled pawns — they can't protect each other. Pressure them with rooks and minor pieces.")
+
+        # Isolated pawn plans
+        if "isolated pawn" in exp_lower and "isolated" not in seen:
+            seen.add("isolated")
+            plans.append("Blockade the isolated pawn with a knight and pressure it — it has no neighboring pawns to defend it.")
+
+        # Imbalanced material plans
+        if "imbalanced" in exp_lower and "imbalance" not in seen:
+            seen.add("imbalance")
+            plans.append("Play to the strengths of your pieces — bishops prefer open positions, knights prefer closed ones.")
+
+    # Limit to 2 most relevant plans
+    return plans[:2]
+
+
 def generate_explanation(board):
     """Generate a full positional explanation for a board position."""
     all_explanations = []
@@ -375,13 +440,15 @@ def main():
 
             cp_score = score.score()
 
-            # Generate rule-based explanation
+            # Generate rule-based explanation and suggested plan
             explanation = generate_explanation(board)
+            plans = suggest_plan(board, explanation)
 
             games_data["games"].append({
                 "fen": fen,
                 "score": cp_score,
                 "explanation": explanation,
+                "plans": plans,
             })
 
         except Exception as e:
