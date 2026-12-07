@@ -1,11 +1,11 @@
 self.__precacheManifest = (self.__precacheManifest || []).concat([
   {
-    "revision": "2c3c01d4ec2c3b68bbda489c5dc984e1",
+    "revision": "107a4d8fbad3613469b1f8405d28e826",
     "url": "/chess-positional-trainer/index.html"
   },
   {
-    "revision": "fb4c198d474de59138db",
-    "url": "/chess-positional-trainer/static/css/main.7a2e7691.chunk.css"
+    "revision": "54cf2e1cc0a43b493d60",
+    "url": "/chess-positional-trainer/static/css/main.0dc6811a.chunk.css"
   },
   {
     "revision": "f298ba9db704650b1d75",
@@ -16,7 +16,7 @@ self.__precacheManifest = (self.__precacheManifest || []).concat([
     "url": "/chess-positional-trainer/static/js/2.1f630ced.chunk.js.LICENSE.txt"
   },
   {
-    "revision": "fb4c198d474de59138db",
+    "revision": "54cf2e1cc0a43b493d60",
     "url": "/chess-positional-trainer/static/js/main.a3e4d213.chunk.js"
   },
   {
