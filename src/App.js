@@ -92,103 +92,109 @@ class App extends React.Component {
     return (
       <>
         <h1>CHESS POSITIONAL TRAINER</h1>
-        <h2>{"#" + this.state.game}</h2>
-        <div style={{color: '#ffd54f', fontSize: '1.3rem', fontWeight: 'bold', margin: '0.25rem 0'}}>
-          {this.state.fen.length > 0
-            ? (this.state.fen.split(" ")[1] === "w" ? "White to move" : "Black to move")
-            : ""}
-        </div>
-        <div className="board">
-          <Chessboard
-            calcWidth={({ screenWidth }) => Math.min(0.4 * screenWidth, 300)}
-            position={this.state.fen}
-            draggable={false}
-            orientation={
-              this.state.fen.split(" ")[1] === "w" ? "white" : "black"
-            }
-          />
-        </div>
-
-        {this.state.picked ? null : (
-          <>
-            <h2>Evaluate the position:</h2>
-            <div className="buttons">
-              <button
-                className="evalButtons"
-                type="button"
-                onClick={() => this.evaluateChoice(1)}
-              >
-                White is stronger
-              </button>
-              <button
-                className="evalButtons"
-                type="button"
-                onClick={() => this.evaluateChoice(0)}
-              >
-                The position is equal
-              </button>
-              <button
-                className="evalButtons"
-                type="button"
-                onClick={() => this.evaluateChoice(-1)}
-              >
-                Black is stronger
-              </button>
+        <div className="main-layout">
+          <div className="left-column">
+            <h2>{"#" + this.state.game}</h2>
+            <div style={{color: '#ffd54f', fontSize: '1.3rem', fontWeight: 'bold', margin: '0.25rem 0'}}>
+              {this.state.fen.length > 0
+                ? (this.state.fen.split(" ")[1] === "w" ? "White to move" : "Black to move")
+                : ""}
             </div>
-          </>
-        )}
-
-        {this.state.picked ? (
-          <div id="bottom">
-            <h2 className={this.state.correct ? "correct" : "incorrect"}>
-              {this.state.correct ? "Correct!" : "Incorrect"}
-            </h2>
-            <p id="score">
-              {"Stockfish evaluation: " + scoreSign + displayScore}
-            </p>
-
-            {this.state.explanation.length > 0 && (
-              <div className="explanation">
-                <h3>{this.getEvalLabel()}</h3>
-                <ul>
-                  {this.state.explanation.map((item, index) => (
-                    <li key={index}>{item}</li>
-                  ))}
-                </ul>
-              </div>
-            )}
-
-            {this.state.plans.length > 0 && (
-              <div className="plans">
-                <h3>Suggested plan:</h3>
-                <ul>
-                  {this.state.plans.map((plan, index) => (
-                    <li key={index}>{plan}</li>
-                  ))}
-                </ul>
-              </div>
-            )}
-
-            <div className="action-buttons">
-              <a
-                href={this.getLichessLink()}
-                target="_blank"
-                rel="noopener noreferrer"
-                className="lichess-link"
-              >
-                Analyze on Lichess
-              </a>
-              <button
-                type="button"
-                onClick={() => this.nextPosition()}
-              >
-                Next
-              </button>
+            <div className="board">
+              <Chessboard
+                calcWidth={({ screenWidth }) => Math.min(0.35 * screenWidth, 360)}
+                position={this.state.fen}
+                draggable={false}
+                orientation={
+                  this.state.fen.split(" ")[1] === "w" ? "white" : "black"
+                }
+              />
             </div>
 
-            <p className="fen">{this.state.fen}</p>
+            {this.state.picked ? null : (
+              <>
+                <h2>Evaluate the position:</h2>
+                <div className="buttons">
+                  <button
+                    className="evalButtons"
+                    type="button"
+                    onClick={() => this.evaluateChoice(1)}
+                  >
+                    White is stronger
+                  </button>
+                  <button
+                    className="evalButtons"
+                    type="button"
+                    onClick={() => this.evaluateChoice(0)}
+                  >
+                    The position is equal
+                  </button>
+                  <button
+                    className="evalButtons"
+                    type="button"
+                    onClick={() => this.evaluateChoice(-1)}
+                  >
+                    Black is stronger
+                  </button>
+                </div>
+              </>
+            )}
+
+            {this.state.picked && (
+              <>
+                <h2 className={this.state.correct ? "correct" : "incorrect"}>
+                  {this.state.correct ? "Correct!" : "Incorrect"}
+                </h2>
+                <p id="score">
+                  {"Stockfish evaluation: " + scoreSign + displayScore}
+                </p>
+                <div className="action-buttons">
+                  <a
+                    href={this.getLichessLink()}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="lichess-link"
+                  >
+                    Analyze on Lichess
+                  </a>
+                  <button
+                    type="button"
+                    onClick={() => this.nextPosition()}
+                  >
+                    Next
+                  </button>
+                </div>
+                <p className="fen">{this.state.fen}</p>
+              </>
+            )}
           </div>
-        ) : null}
+
+          {this.state.picked && (
+            <div className="right-column">
+              {this.state.explanation.length > 0 && (
+                <div className="explanation">
+                  <h3>{this.getEvalLabel()}</h3>
+                  <ul>
+                    {this.state.explanation.map((item, index) => (
+                      <li key={index}>{item}</li>
+                    ))}
+                  </ul>
+                </div>
+              )}
+
+              {this.state.plans.length > 0 && (
+                <div className="plans">
+                  <h3>Suggested plan:</h3>
+                  <ul>
+                    {this.state.plans.map((plan, index) => (
+                      <li key={index}>{plan}</li>
+                    ))}
+                  </ul>
+                </div>
+              )}
+            </div>
+          )}
+        </div>
       </>
     );
   }
