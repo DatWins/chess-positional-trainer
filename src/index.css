@@ -28,5 +28,6 @@ code {
   justify-content: center;
   align-items: center;
   flex-direction: column;
-  max-width: 90%;
+  max-width: 100%;
+  width: 100%;
 }
