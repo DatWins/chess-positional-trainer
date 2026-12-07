@@ -1,6 +1,6 @@
 {
   "files": {
-    "main.css": "/chess-positional-trainer/static/css/main.a497b0b3.chunk.css",
+    "main.css": "/chess-positional-trainer/static/css/main.7a2e7691.chunk.css",
     "main.js": "/chess-positional-trainer/static/js/main.a3e4d213.chunk.js",
     "main.js.map": "/chess-positional-trainer/static/js/main.a3e4d213.chunk.js.map",
     "runtime-main.js": "/chess-positional-trainer/static/js/runtime-main.ca759f33.js",
@@ -8,15 +8,15 @@
     "static/js/2.1f630ced.chunk.js": "/chess-positional-trainer/static/js/2.1f630ced.chunk.js",
     "static/js/2.1f630ced.chunk.js.map": "/chess-positional-trainer/static/js/2.1f630ced.chunk.js.map",
     "index.html": "/chess-positional-trainer/index.html",
-    "precache-manifest.be1784b1282d89fe9fd20224443893a6.js": "/chess-positional-trainer/precache-manifest.be1784b1282d89fe9fd20224443893a6.js",
+    "precache-manifest.0e7c2ed6aaaf19b00240304761b24f62.js": "/chess-positional-trainer/precache-manifest.0e7c2ed6aaaf19b00240304761b24f62.js",
     "service-worker.js": "/chess-positional-trainer/service-worker.js",
-    "static/css/main.a497b0b3.chunk.css.map": "/chess-positional-trainer/static/css/main.a497b0b3.chunk.css.map",
+    "static/css/main.7a2e7691.chunk.css.map": "/chess-positional-trainer/static/css/main.7a2e7691.chunk.css.map",
     "static/js/2.1f630ced.chunk.js.LICENSE.txt": "/chess-positional-trainer/static/js/2.1f630ced.chunk.js.LICENSE.txt"
   },
   "entrypoints": [
     "static/js/runtime-main.ca759f33.js",
     "static/js/2.1f630ced.chunk.js",
-    "static/css/main.a497b0b3.chunk.css",
+    "static/css/main.7a2e7691.chunk.css",
     "static/js/main.a3e4d213.chunk.js"
   ]
 }
