@@ -12,6 +12,8 @@
   align-items: flex-start;
   gap: 2rem;
   padding: 0 1rem;
+  width: 100%;
+  box-sizing: border-box;
 }
 .left-column {
   text-align: center;
