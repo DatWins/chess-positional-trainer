@@ -100,7 +100,7 @@ class App extends React.Component {
         </div>
         <div className="board">
           <Chessboard
-            calcWidth={({ screenWidth }) => Math.min(0.5 * screenWidth, 360)}
+            calcWidth={({ screenWidth }) => Math.min(0.4 * screenWidth, 300)}
             position={this.state.fen}
             draggable={false}
             orientation={
