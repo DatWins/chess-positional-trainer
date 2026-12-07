@@ -431,7 +431,7 @@ def main():
 
             # Analyze with Stockfish
             info = stock.analyse(board, engine.Limit(depth=ANALYSIS_DEPTH))
-            score = info["score"].relative
+            score = info["score"].white()
 
             # Skip mate scores (not useful for positional training)
             if score.is_mate():
