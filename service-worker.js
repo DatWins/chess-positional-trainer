@@ -14,7 +14,7 @@
 importScripts("https://storage.googleapis.com/workbox-cdn/releases/4.3.1/workbox-sw.js");
 
 importScripts(
-  "/chess-positional-trainer/precache-manifest.a0b37a55626ba0db00e9c63b8f84c99e.js"
+  "/chess-positional-trainer/precache-manifest.1439d65d6ac7e6731c9c0632d96ed51e.js"
 );
 
 self.addEventListener('message', (event) => {
